@@ -1,0 +1,21 @@
+{
+  "manga": [
+    {
+      "id": "manga-001",
+      "title": "My Manga",
+      "language": "English",
+      "category": "Action",
+      "coverUrl": "https://example.com/cover.jpg",
+      "chapters": [
+        {
+          "id": "chapter-1",
+          "name": "Chapter 1",
+          "pages": [
+            "https://example.com/page1.jpg",
+            "https://example.com/page2.jpg"
+          ]
+        }
+      ]
+    }
+  ]
+}
