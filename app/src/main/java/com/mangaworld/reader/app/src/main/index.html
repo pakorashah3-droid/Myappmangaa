@@ -1,0 +1,1604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101018">
+<title>Manga Reading World</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff3b5c'/%3E%3Cstop offset='100%25' stop-color='%239b7cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23fff' font-family='system-ui,sans-serif' font-size='26' font-weight='900'%3EMW%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0c0c14;
+  --panel:#151521;
+  --panel2:#1e1e2e;
+  --text:#f5f5fc;
+  --muted:#a4a4bc;
+  --accent:#ff3b5c;
+  --accent2:#9b7cff;
+  --line:#2b2b40;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse 80% 38% at 50% -10%, rgba(255,59,92,.14), transparent 65%),
+    var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+header{
+  position:sticky;top:0;z-index:5;
+  background:rgba(12,12,20,.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);padding:12px 16px;
+}
+.top{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.35px;font-size:20px;display:flex;align-items:center;gap:10px}
+.logo-badge{
+  width:34px;height:34px;border-radius:11px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900;
+  box-shadow:0 6px 18px rgba(255,59,92,.32);flex-shrink:0;
+}
+.brand span{color:var(--accent)}
+.user-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--panel2);border:1px solid var(--line);color:var(--text);
+  padding:7px 11px;border-radius:999px;font-size:12.5px;font-weight:700;
+}
+button,.btn,select,input{font:inherit}
+button,.btn{
+  border:0;border-radius:11px;padding:9px 14px;
+  background:linear-gradient(125deg,#ff3b5c,#d92648);color:#fff;font-weight:700;cursor:pointer;
+  transition:transform .14s ease,filter .18s ease,box-shadow .18s ease;
+}
+button:hover:not(:disabled),.btn:hover{filter:brightness(1.08);box-shadow:0 6px 18px rgba(255,59,92,.28)}
+button:active:not(:disabled){transform:translateY(1px)}
+button.secondary,.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);box-shadow:none}
+button.secondary:hover:not(:disabled){border-color:#565678}
+button.danger{background:#471926;color:#fecdd3;border:1px solid #882946;box-shadow:none}
+button:disabled{opacity:.42;cursor:not-allowed}
+
+main{max-width:1180px;margin:auto;padding:18px 16px 90px}
+
+/* Top Circular Manga Strip */
+.top-circles-wrap{
+  margin-bottom:20px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:14px 16px 16px;
+}
+.top-circles-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:12px;flex-wrap:wrap;
+}
+.top-circles-head strong{font-size:14px;letter-spacing:.2px;display:flex;align-items:center;gap:7px}
+.top-circles-head span{font-size:12px;color:var(--muted)}
+.circle-track{
+  display:flex;gap:14px;overflow-x:auto;padding:4px 2px 8px;
+  scrollbar-width:thin;scrollbar-color:#454565 transparent;
+}
+.circle-item{
+  flex:0 0 88px;display:flex;flex-direction:column;align-items:center;gap:7px;
+  cursor:pointer;text-align:center;transition:transform .16s ease;
+}
+.circle-item:hover{transform:translateY(-3px)}
+.circle-ring{
+  width:78px;height:78px;border-radius:50%;padding:3px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 8px 20px rgba(0,0,0,.38);position:relative;
+}
+.circle-avatar{
+  width:100%;height:100%;border-radius:50%;overflow:hidden;
+  background:linear-gradient(145deg,#382438,#141421);
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#fff;
+  border:2px solid var(--panel);
+}
+.circle-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.circle-rank{
+  position:absolute;bottom:-2px;right:-2px;
+  background:#11111c;border:1px solid var(--accent);color:#fda4af;
+  font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;
+}
+.circle-title{
+  font-size:11.5px;font-weight:650;line-height:1.25;color:var(--text);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+
+.hero{
+  background:linear-gradient(125deg,rgba(44,18,32,.92),rgba(21,21,33,.96) 58%,rgba(33,24,58,.75));
+  border:1px solid #4c2b3f;border-radius:20px;padding:24px;margin-bottom:22px;
+  box-shadow:0 16px 40px rgba(0,0,0,.35);
+}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,5vw,40px);letter-spacing:-.02em}
+.hero p{color:#dcd8e8;margin:0 0 18px;max-width:680px;line-height:1.55}
+.searchrow{display:flex;gap:9px;flex-wrap:wrap}
+.searchrow input{flex:1;min-width:180px}
+input,select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:10px 12px;min-width:0}
+input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,59,92,.16)}
+
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tools select{max-width:190px}
+.tools button.active{background:linear-gradient(125deg,#ff3b5c,#d92648);color:#fff;border-color:transparent}
+
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 12px;flex-wrap:wrap}
+.sec-head h2{font-size:20px;margin:0}
+.badge{font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:15px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-3px);border-color:#785068;box-shadow:0 12px 26px rgba(0,0,0,.45)}
+.cover{
+  height:214px;background:linear-gradient(145deg,#382438,#141421);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;
+  text-align:center;font-size:18px;font-weight:850;position:relative;overflow:hidden;
+}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.card:hover .cover img{transform:scale(1.04)}
+.cover small{display:block;font-size:11px;color:#e6d5f2;font-weight:500;margin-top:8px}
+.tag-pill{
+  position:absolute;top:8px;left:8px;background:rgba(12,12,20,.86);backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.16);color:#fff;font-size:10.5px;font-weight:700;
+  padding:3px 8px;border-radius:999px;z-index:1;
+}
+.score-pill{
+  position:absolute;bottom:8px;right:8px;background:rgba(12,12,20,.88);
+  color:#fbbf24;font-size:11px;font-weight:700;padding:3px 7px;border-radius:8px;z-index:1;
+}
+.cardbody{padding:11px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cardbody strong{
+  display:block;font-size:14px;line-height:1.32;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.cardbody p{margin:0;color:var(--muted);font-size:12px}
+.empty{border:1px dashed #45455b;border-radius:16px;padding:26px;text-align:center;color:var(--muted);grid-column:1/-1}
+
+/* Chapter List Modal Styles */
+.series-header{display:grid;grid-template-columns:110px 1fr;gap:14px;margin-bottom:16px;align-items:start}
+.series-cover-box{
+  height:152px;border-radius:12px;overflow:hidden;background:linear-gradient(145deg,#382438,#141421);
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:8px;font-weight:800;font-size:14px;position:relative;
+}
+.series-cover-box img{width:100%;height:100%;object-fit:cover;display:block}
+.chapter-list-box{display:grid;gap:8px;margin-top:12px}
+.chapter-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;
+  cursor:pointer;transition:border-color .15s ease,background .15s ease;
+}
+.chapter-row:hover{border-color:#785068;background:#25253a}
+.chapter-row.current-ch{border-color:var(--accent)}
+.chapter-meta{display:flex;flex-direction:column;gap:2px}
+.chapter-meta strong{font-size:14px}
+.chapter-meta span{font-size:12px;color:var(--muted)}
+.chapter-row-actions{display:flex;gap:6px;align-items:center}
+
+/* Auth Tabs */
+.auth-tabs{display:flex;gap:8px;margin-bottom:14px}
+.auth-tabs button.active{background:linear-gradient(125deg,#ff3b5c,#d92648);color:#fff;border-color:transparent}
+
+/* Manga Plus Style Reader */
+.reader{display:none;position:fixed;inset:0;background:#07070b;z-index:20;overflow:auto}
+.reader.active{display:block}
+.readerbar{
+  position:sticky;top:0;background:rgba(14,14,22,.95);backdrop-filter:blur(12px);
+  padding:9px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;
+  z-index:3;border-bottom:1px solid var(--line);flex-wrap:wrap;
+}
+.readerbar .group{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.readerbar span{font-size:12.5px;color:var(--muted);font-weight:600}
+.readerbar button,.readerbar select{padding:7px 10px;font-size:12.5px;border-radius:9px}
+.read-progress-track{height:3px;background:rgba(255,255,255,.08);width:100%;position:sticky;top:52px;z-index:2}
+.read-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .12s ease}
+.pages{margin:16px auto;padding:0 10px 40px;transition:max-width .2s ease}
+.pages img{
+  display:block;width:100%;height:auto;margin:0 auto 12px;background:#171724;
+  border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.pages.single-mode img{display:none;margin-bottom:0;cursor:pointer}
+.pages.single-mode img.current-page{display:block}
+.pages.spread-mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.pages.spread-mode.rtl-spread{direction:rtl}
+.pages.spread-mode img{margin:0;width:100%;height:auto}
+@media(max-width:720px){.pages.spread-mode{grid-template-columns:1fr}}
+.pageplaceholder{min-height:55vh;display:grid;place-items:center;text-align:center;color:var(--muted);border:1px dashed #555;border-radius:12px;padding:24px}
+.chapter-footer-nav{
+  max-width:850px;margin:0 auto 76px;padding:16px;background:var(--panel);
+  border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);z-index:30;align-items:center;justify-content:center;padding:16px}
+.modal.active{display:flex}
+.modalbox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(640px,100%);max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+.modalbox h2{margin-top:0}
+.field{display:grid;gap:6px;margin:12px 0}
+.field label{font-size:13px;color:var(--muted)}
+.modalactions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.world-detail-hero{display:grid;grid-template-columns:120px 1fr;gap:14px;margin-bottom:14px}
+.world-detail-hero img{width:100%;border-radius:12px;object-fit:cover;background:var(--panel2)}
+.ext-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ext-links a{background:var(--panel2);border:1px solid var(--line);color:var(--text);text-decoration:none;padding:7px 11px;border-radius:10px;font-size:12.5px}
+
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+.light{--bg:#f4f3fa;--panel:#fff;--panel2:#e9e7f2;--text:#171522;--muted:#666477;--line:#ddd9e9}
+.light header{background:rgba(244,243,250,.9)}
+.light .reader{background:#eee}
+@media(max-width:480px){.cover{height:178px}.brand{font-size:18px}.hero{padding:20px}.tools select{flex:1}.world-detail-hero,.series-header{grid-template-columns:95px 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">
+      <div class="logo-badge" aria-hidden="true">MW</div>
+      <div>MANGA <span>WORLD</span></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <span class="user-chip" id="userBadge">👤 Guest</span>
+      <button class="secondary" id="authBtn">Log In / Sign Up</button>
+      <button class="secondary" id="backupBtn">Backup</button>
+      <button class="secondary" id="themeBtn">☼ Theme</button>
+      <button id="addBtn">＋ Add manga</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Top Circular Manga Strip (Shown on App Open) -->
+  <section class="top-circles-wrap" id="topCirclesSection">
+    <div class="top-circles-head">
+      <strong>🔥 Top Manga</strong>
+      <span>Tap any circle to view chapters or details</span>
+    </div>
+    <div class="circle-track" id="topCircleTrack">
+      <div class="circle-item"><div class="circle-ring"><div class="circle-avatar">…</div></div><span class="circle-title">Loading…</span></div>
+    </div>
+  </section>
+
+  <section class="hero">
+    <h1>Read manga your way.</h1>
+    <p>Browse popular manga across all genres, save titles to your offline IndexedDB library, browse full chapter lists, and read with scroll, single-page tap, spread, or RTL.</p>
+    <div class="searchrow">
+      <input id="search" placeholder="Search manga titles or genres..." aria-label="Search manga">
+      <button id="searchBtn">Search</button>
+    </div>
+  </section>
+
+  <div class="tools">
+    <select id="language" aria-label="Filter local library by language">
+      <option value="all">All languages (Local)</option>
+      <option>English</option>
+      <option>Urdu</option>
+      <option>Hindi</option>
+      <option>Japanese</option>
+      <option>Other</option>
+    </select>
+    <select id="category" aria-label="Filter by category">
+      <option value="all" selected>All categories</option>
+      <option>Action</option>
+      <option>Adventure</option>
+      <option>Comedy</option>
+      <option>Fantasy</option>
+      <option>Romance</option>
+      <option>Slice of Life</option>
+      <option>Other</option>
+    </select>
+    <button class="secondary active" id="worldTab">🌍 World Manga</button>
+    <button class="secondary" id="allTab">📚 My Library</button>
+    <button class="secondary" id="favTab">♥ Favorites</button>
+    <button class="secondary" id="historyTab">◷ Continue reading</button>
+  </div>
+
+  <div class="sec-head">
+    <h2 id="sectionTitle">World Manga Catalogue</h2>
+    <span class="badge" id="countBadge">Loading…</span>
+  </div>
+  <div class="grid" id="library"></div>
+  <div id="moreWrap" style="text-align:center;margin-top:24px"></div>
+  <footer>IndexedDB Offline Library · Account Profiles · Chapter List &amp; Reader · Shortcuts: ← / → Arrows for Pages, Esc to Exit</footer>
+</main>
+
+<!-- Sign Up / Log In Modal -->
+<div class="modal" id="authModal">
+  <div class="modalbox">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h2 style="margin:0" id="authHeading">Account</h2>
+      <button type="button" class="secondary" id="closeAuthBtn" style="padding:6px 11px;font-size:12px">Close ✕</button>
+    </div>
+    <div class="auth-tabs">
+      <button type="button" class="secondary active" id="tabLoginBtn">Log In</button>
+      <button type="button" class="secondary" id="tabSignupBtn">Sign Up</button>
+    </div>
+    <div class="field">
+      <label for="authUsername">Username</label>
+      <input id="authUsername" placeholder="Enter your username" autocomplete="username">
+    </div>
+    <div class="field">
+      <label for="authPassword">Password</label>
+      <input id="authPassword" type="password" placeholder="Enter password" autocomplete="current-password">
+    </div>
+    <p id="authMsg" style="color:var(--muted);font-size:12.5px;min-height:18px;margin:8px 0 0"></p>
+    <div class="modalactions" style="justify-content:space-between">
+      <button type="button" class="secondary" id="logoutBtn">Switch to Guest</button>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="secondary" id="cancelAuthBtn">Cancel</button>
+        <button type="button" id="submitAuthBtn">Log In</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Local Manga Chapter List Modal -->
+<div class="modal" id="chapterListModal">
+  <div class="modalbox" id="chapterListModalBody"></div>
+</div>
+
+<!-- Manga Plus Style Reader -->
+<section class="reader" id="reader">
+  <div class="readerbar">
+    <div class="group">
+      <button class="secondary" id="closeReader">← Chapters</button>
+      <strong id="readerTitle">Manga</strong>
+    </div>
+    <div class="group">
+      <select id="chapterSelect" aria-label="Select chapter"></select>
+      <span id="chapterLabel">Page 1/1</span>
+      <button class="secondary" id="prevPage">← Prev</button>
+      <button class="secondary" id="nextPage">Next →</button>
+      <button class="secondary" id="modeToggleBtn" title="Switch Scroll / Single / Spread">Mode: Scroll</button>
+      <button class="secondary" id="dirToggleBtn" title="Switch LTR / RTL Direction">Dir: LTR</button>
+      <button class="secondary" id="zoomOutBtn" title="Zoom Out">−</button>
+      <button class="secondary" id="zoomResetBtn" title="Reset Zoom">100%</button>
+      <button class="secondary" id="zoomInBtn" title="Zoom In">+</button>
+      <button class="secondary" id="favToggleBtn">♡ Favorite</button>
+      <button class="secondary" id="addChapterBtn">＋ Chapter</button>
+      <button class="danger" id="deleteMangaBtn">Delete</button>
+    </div>
+  </div>
+  <div class="read-progress-track"><div class="read-progress-fill" id="readProgressFill"></div></div>
+  <div class="pages" id="pages"></div>
+  <div class="chapter-footer-nav" id="chapterFooterNav">
+    <button type="button" class="secondary" id="prevChapterBtn">← Previous Chapter</button>
+    <span id="footerChapterStatus" style="color:var(--muted);font-size:13px">Chapter 1</span>
+    <button type="button" id="nextChapterBtn">Next Chapter →</button>
+  </div>
+</section>
+
+<!-- World Manga Details Modal -->
+<div class="modal" id="worldModal">
+  <div class="modalbox" id="worldModalBody"></div>
+</div>
+
+<!-- Backup Modal -->
+<div class="modal" id="backupModal">
+  <div class="modalbox">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h2 style="margin:0">Library Backup &amp; Restore</h2>
+      <button type="button" class="secondary" id="closeBackupBtn" style="padding:6px 11px;font-size:12px">Close ✕</button>
+    </div>
+    <p style="color:var(--muted);font-size:13px">Export your entire local manga library (all chapters &amp; reading progress) as JSON, or restore from a backup file.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button type="button" id="exportLibBtn">⬇ Export Backup (.json)</button>
+      <button type="button" class="secondary" id="importLibBtn">⬆ Import Backup (.json)</button>
+      <input type="file" id="importLibInput" accept="application/json,.json" style="display:none">
+    </div>
+    <p id="backupInfo" style="color:var(--muted);font-size:12.5px;margin-top:14px"></p>
+  </div>
+</div>
+
+<!-- Add Manga / Chapter Modal -->
+<div class="modal" id="addModal">
+  <div class="modalbox">
+    <h2 id="modalHeading">Add manga to library</h2>
+    <p id="modalDesc" style="color:var(--muted);font-size:13px">Select page images from your device. Stored in high-capacity IndexedDB.</p>
+    <div class="field" id="titleField">
+      <label for="mTitle">Manga title</label>
+      <input id="mTitle" placeholder="e.g. Starfall Odyssey">
+    </div>
+    <div class="field" id="metaFields">
+      <label for="mLanguage">Language</label>
+      <select id="mLanguage">
+        <option>English</option>
+        <option>Urdu</option>
+        <option>Hindi</option>
+        <option>Japanese</option>
+        <option>Other</option>
+      </select>
+      <label for="mCategory" style="margin-top:8px">Category</label>
+      <select id="mCategory">
+        <option value="Action" selected>Action</option>
+        <option>Adventure</option>
+        <option>Comedy</option>
+        <option>Fantasy</option>
+        <option>Romance</option>
+        <option>Slice of Life</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="mChapter">Chapter name</label>
+      <input id="mChapter" value="Chapter 1">
+    </div>
+    <div class="field">
+      <label for="mFiles">Page images (select multiple)</label>
+      <input id="mFiles" type="file" accept="image/*" multiple>
+    </div>
+    <div class="modalactions">
+      <button class="secondary" id="cancelAdd">Cancel</button>
+      <button id="saveManga">Save manga</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DB_NAME = 'MangaWorldProDB';
+const STORE_NAME = 'libraryStore';
+const SESSION_KEY = 'manga_world_active_user_v1';
+const ANILIST_API = 'https://graphql.anilist.co';
+
+let currentUser = 'guest';
+let authMode = 'login'; // 'login' | 'signup'
+
+function userRecordKey(username = currentUser) {
+  return `manga_list_${encodeURIComponent(username || 'guest')}_v1`;
+}
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 4);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+        db.createObjectStore(STORE_NAME);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbGetKey(key) {
+  try {
+    const db = await openDB();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const req = tx.objectStore(STORE_NAME).get(key);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  } catch (_) {
+    return null;
+  }
+}
+
+async function idbSetKey(key, data) {
+  try {
+    const db = await openDB();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).put(data, key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (_) {
+    alert('Could not save data to device storage.');
+    return false;
+  }
+}
+
+async function hashPassword(pw) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function escapeXml(str) {
+  return String(str || '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function makeSamplePageDataUrl(title, chapter, pageNum, accentHex = '#ff3b5c') {
+  const panels = pageNum % 2 === 1
+    ? `
+      <rect x="70" y="155" width="660" height="320" rx="14" fill="#231826" stroke="${accentHex}" stroke-opacity=".45" stroke-width="2"/>
+      <text x="400" y="305" text-anchor="middle" fill="#f5f5fc" font-family="system-ui,sans-serif" font-size="28" font-weight="800">${escapeXml(chapter)}</text>
+      <text x="400" y="346" text-anchor="middle" fill="#dcd8e8" font-family="system-ui,sans-serif" font-size="18">${escapeXml(title)}</text>
+      <rect x="70" y="500" width="315" height="440" rx="14" fill="#1b1628" stroke="rgba(255,255,255,.14)" stroke-width="2"/>
+      <rect x="415" y="500" width="315" height="440" rx="14" fill="#1b1628" stroke="rgba(255,255,255,.14)" stroke-width="2"/>
+      <text x="227" y="725" text-anchor="middle" fill="#fda4af" font-family="system-ui,sans-serif" font-size="22" font-weight="700">Panel 01</text>
+      <text x="572" y="725" text-anchor="middle" fill="#c4b5fd" font-family="system-ui,sans-serif" font-size="22" font-weight="700">Panel 02</text>
+    `
+    : `
+      <rect x="70" y="155" width="320" height="380" rx="14" fill="#1b1628" stroke="${accentHex}" stroke-opacity=".4" stroke-width="2"/>
+      <rect x="410" y="155" width="320" height="380" rx="14" fill="#1b1628" stroke="rgba(255,255,255,.14)" stroke-width="2"/>
+      <text x="230" y="350" text-anchor="middle" fill="#fda4af" font-family="system-ui,sans-serif" font-size="22" font-weight="700">Panel 03</text>
+      <text x="570" y="350" text-anchor="middle" fill="#c4b5fd" font-family="system-ui,sans-serif" font-size="22" font-weight="700">Panel 04</text>
+      <rect x="70" y="560" width="660" height="380" rx="14" fill="#231826" stroke="${accentHex}" stroke-opacity=".45" stroke-width="2"/>
+      <text x="400" y="740" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="26" font-weight="800">Chapter Spread</text>
+      <text x="400" y="782" text-anchor="middle" fill="#dcd8e8" font-family="system-ui,sans-serif" font-size="18">Tap ＋ Chapter above anytime to add your own local page images</text>
+    `;
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1130" viewBox="0 0 800 1130">
+    <rect width="800" height="1130" fill="#11101b"/>
+    <rect x="28" y="28" width="744" height="1074" rx="20" fill="none" stroke="${accentHex}" stroke-opacity=".35" stroke-width="3"/>
+    <text x="400" y="96" text-anchor="middle" fill="#fda4af" font-family="system-ui,sans-serif" font-size="21" font-weight="700">${escapeXml(title)} · ${escapeXml(chapter)}</text>
+    ${panels}
+    <text x="400" y="1044" text-anchor="middle" fill="#a4a4bc" font-family="system-ui,sans-serif" font-size="18">Page ${pageNum}</text>
+  </svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+function defaultAllCategoriesLibrary() {
+  const starters = [
+    { id: 'act-1', title: 'Crimson Blade Chronicle', language: 'English', category: 'Action', accent: '#ff3b5c', chapters: 3, pagesPerCh: 4 },
+    { id: 'fan-1', title: 'Skyward Rune Academy', language: 'English', category: 'Fantasy', accent: '#9b7cff', chapters: 3, pagesPerCh: 4 },
+    { id: 'rom-1', title: 'Autumn Train to Kyoto', language: 'English', category: 'Romance', accent: '#f472b6', chapters: 3, pagesPerCh: 4 }
+  ];
+
+  return starters.map(item => {
+    const chList = [];
+    for (let c = 1; c <= item.chapters; c++) {
+      const chName = `Chapter ${c}`;
+      const pages = [];
+      for (let p = 1; p <= item.pagesPerCh; p++) {
+        pages.push(makeSamplePageDataUrl(item.title, chName, p, item.accent));
+      }
+      chList.push({ name: chName, pages });
+    }
+    return {
+      id: item.id,
+      title: item.title,
+      language: item.language,
+      category: item.category,
+      favorite: false,
+      lastRead: null,
+      lastChapterIndex: 0,
+      lastPageIndex: 0,
+      chapters: chList
+    };
+  });
+}
+
+let manga = [];
+let active = null;
+let chapterIndex = 0;
+let pageIndex = 0;
+let tab = 'world';
+let addingChapterToExisting = false;
+let readMode = 'scroll';
+let rtlDirection = false;
+let readerWidthPx = 850;
+let saveTimer = null;
+
+let worldItems = [];
+let topCircleItems = [];
+let worldPage = 1;
+let worldHasNext = false;
+let worldLoading = false;
+let searchTimer = null;
+
+const $ = id => document.getElementById(id);
+
+function syncUserBadge() {
+  $('userBadge').textContent = currentUser === 'guest' ? '👤 Guest' : `👤 ${currentUser}`;
+}
+
+function persist(debounced = false) {
+  const key = userRecordKey(currentUser);
+  if (debounced) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => idbSetKey(key, manga), 350);
+    return Promise.resolve(true);
+  }
+  return idbSetKey(key, manga);
+}
+
+async function loadLibraryForCurrentUser() {
+  const key = userRecordKey(currentUser);
+  const saved = await idbGetKey(key);
+  if (Array.isArray(saved) && saved.length) {
+    manga = saved;
+  } else if (currentUser === 'guest') {
+    const legacyAll = await idbGetKey('manga_list_all_v1');
+    manga = (Array.isArray(legacyAll) && legacyAll.length) ? legacyAll : defaultAllCategoriesLibrary();
+    await idbSetKey(key, manga);
+  } else {
+    manga = defaultAllCategoriesLibrary();
+    await idbSetKey(key, manga);
+  }
+}
+
+async function initApp() {
+  try {
+    const savedSession = localStorage.getItem(SESSION_KEY);
+    if (savedSession) currentUser = savedSession;
+  } catch (_) {}
+  syncUserBadge();
+  await loadLibraryForCurrentUser();
+  fetchTopCircles();
+  render();
+}
+
+function safe(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+const MANGA_QUERY = `query ($page:Int,$search:String,$genre:String) {
+  Page(page:$page,perPage:24) {
+    pageInfo { hasNextPage }
+    media(type:MANGA,isAdult:false,search:$search,genre:$genre,sort:[POPULARITY_DESC]) {
+      id
+      title { english romaji native }
+      coverImage { extraLarge large }
+      description(asHtml:false)
+      chapters
+      volumes
+      averageScore
+      genres
+      status
+      externalLinks { site url }
+    }
+  }
+}`;
+
+function worldTitle(m) {
+  if (!m || !m.title) return 'Untitled';
+  return m.title.english || m.title.romaji || m.title.native || 'Untitled';
+}
+
+function renderTopCircles() {
+  const source = topCircleItems.length
+    ? topCircleItems.slice(0, 12)
+    : manga.slice(0, 8).map((m, i) => ({
+        id: m.id,
+        isLocal: true,
+        title: { english: m.title },
+        coverImage: { large: m.coverUrl || '' },
+        rank: i + 1
+      }));
+
+  $('topCircleTrack').innerHTML = source.map((m, idx) => {
+    const t = worldTitle(m);
+    const img = (m.coverImage && (m.coverImage.large || m.coverImage.extraLarge)) || '';
+    const initials = t.split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || 'M';
+    return `
+      <div class="circle-item" data-circle-idx="${idx}">
+        <div class="circle-ring">
+          <div class="circle-avatar">
+            ${img ? `<img src="${safe(img)}" alt="${safe(t)}" loading="lazy">` : safe(initials)}
+          </div>
+          <span class="circle-rank">#${idx + 1}</span>
+        </div>
+        <span class="circle-title">${safe(t)}</span>
+      </div>
+    `;
+  }).join('');
+
+  $('topCircleTrack').querySelectorAll('.circle-item').forEach(el => {
+    el.onclick = () => {
+      const idx = Number(el.dataset.circleIdx);
+      const item = source[idx];
+      if (!item) return;
+      if (item.isLocal) openChapterListModal(item.id);
+      else openWorldModal(item);
+    };
+  });
+}
+
+async function fetchTopCircles() {
+  try {
+    const res = await fetch(ANILIST_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ query: MANGA_QUERY, variables: { page: 1 } })
+    });
+    if (!res.ok) throw new Error('Top strip fetch failed');
+    const json = await res.json();
+    if (json.data && json.data.Page && Array.isArray(json.data.Page.media)) {
+      topCircleItems = json.data.Page.media;
+      renderTopCircles();
+    }
+  } catch (_) {
+    renderTopCircles();
+  }
+}
+
+async function fetchWorldManga(reset = true) {
+  if (worldLoading) return;
+  worldLoading = true;
+  if (reset) {
+    worldPage = 1;
+    worldItems = [];
+    $('library').innerHTML = '<div class="empty">Loading world manga catalogue…</div>';
+    $('moreWrap').innerHTML = '';
+    $('countBadge').textContent = 'Loading…';
+  }
+
+  const q = $('search').value.trim();
+  const cat = $('category').value;
+  const vars = { page: worldPage };
+  if (q) vars.search = q;
+  if (cat && cat !== 'all' && cat !== 'Other') vars.genre = cat;
+
+  try {
+    const res = await fetch(ANILIST_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ query: MANGA_QUERY, variables: vars })
+    });
+    if (!res.ok) throw new Error('World manga catalogue is temporarily busy.');
+    const json = await res.json();
+    if (json.errors) throw new Error(json.errors[0].message);
+
+    const pageData = json.data.Page;
+    worldHasNext = Boolean(pageData.pageInfo && pageData.pageInfo.hasNextPage);
+    const incoming = pageData.media || [];
+    const existingIds = new Set(worldItems.map(x => x.id));
+    worldItems = worldItems.concat(incoming.filter(x => !existingIds.has(x.id)));
+
+    if (!topCircleItems.length && worldItems.length) {
+      topCircleItems = worldItems.slice(0, 12);
+      renderTopCircles();
+    }
+
+    renderWorldList();
+  } catch (err) {
+    $('countBadge').textContent = 'Offline / Error';
+    $('library').innerHTML = `<div class="empty">${safe(err.message)}<br><br><button type="button" id="retryWorldBtn">Retry</button></div>`;
+    const btn = $('retryWorldBtn');
+    if (btn) btn.onclick = () => fetchWorldManga(true);
+  } finally {
+    worldLoading = false;
+  }
+}
+
+function renderWorldList() {
+  const cat = $('category').value;
+  $('sectionTitle').textContent = $('search').value.trim()
+    ? `World Search: "${$('search').value.trim()}"`
+    : (cat !== 'all' ? `World ${cat} Manga` : 'World Manga Catalogue');
+
+  $('countBadge').textContent = `${worldItems.length} titles${worldHasNext ? '+' : ''}`;
+
+  $('library').innerHTML = worldItems.length
+    ? worldItems.map(m => {
+        const img = (m.coverImage && (m.coverImage.large || m.coverImage.extraLarge)) || '';
+        const t = worldTitle(m);
+        const primaryGenre = (m.genres && m.genres[0]) || 'Manga';
+        return `
+          <article class="card" data-world-id="${m.id}">
+            <div class="cover">
+              <span class="tag-pill">${safe(primaryGenre)}</span>
+              ${img ? `<img src="${safe(img)}" alt="${safe(t)}" loading="lazy">` : safe(t)}
+              <span class="score-pill">★ ${m.averageScore ? (m.averageScore / 10).toFixed(1) : 'N/A'}</span>
+            </div>
+            <div class="cardbody">
+              <strong>${safe(t)}</strong>
+              <p>${m.chapters ? `${m.chapters} ch` : (m.status || 'Ongoing')} · ${safe((m.genres || []).slice(0, 2).join(', '))}</p>
+            </div>
+          </article>
+        `;
+      }).join('')
+    : '<div class="empty">No manga found for this search/filter.</div>';
+
+  document.querySelectorAll('[data-world-id]').forEach(el => {
+    el.onclick = () => {
+      const item = worldItems.find(x => String(x.id) === el.dataset.worldId);
+      if (item) openWorldModal(item);
+    };
+  });
+
+  $('moreWrap').innerHTML = worldHasNext
+    ? `<button type="button" class="secondary" id="loadMoreWorldBtn">Load More Titles</button>`
+    : '';
+  const moreBtn = $('loadMoreWorldBtn');
+  if (moreBtn) {
+    moreBtn.onclick = () => {
+      worldPage += 1;
+      fetchWorldManga(false);
+    };
+  }
+}
+
+function openWorldModal(m) {
+  const t = worldTitle(m);
+  const img = (m.coverImage && (m.coverImage.extraLarge || m.coverImage.large)) || '';
+  const desc = (m.description || 'No description available.').replace(/<[^>]*>/g, '');
+  const links = (m.externalLinks || []).filter(x => x && x.url).map(x =>
+    `<a href="${safe(x.url)}" target="_blank" rel="noopener noreferrer">${safe(x.site || 'Read Online')} ↗</a>`
+  );
+  const alreadySaved = manga.some(x => x.worldId === m.id || x.title.toLowerCase() === t.toLowerCase());
+
+  $('worldModalBody').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <strong style="color:var(--muted);font-size:12.5px">MANGA DETAILS</strong>
+      <button type="button" class="secondary" id="closeWorldModalBtn" style="padding:6px 11px;font-size:12px">Close ✕</button>
+    </div>
+    <div class="world-detail-hero">
+      <img src="${safe(img)}" alt="${safe(t)}">
+      <div>
+        <h2 style="margin:0 0 6px;font-size:20px">${safe(t)}</h2>
+        <p style="margin:0 0 6px;color:var(--muted);font-size:12.5px">★ ${m.averageScore ? (m.averageScore / 10).toFixed(1) : 'N/A'} · ${m.chapters || '?'} chapters · ${safe(m.status || '')}</p>
+        <p style="margin:0 0 10px;color:var(--muted);font-size:12.5px">${safe((m.genres || []).join(' · '))}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" id="saveWorldToLibBtn">${alreadySaved ? '✓ Saved in Library' : '＋ Save to Library'}</button>
+          <button type="button" class="secondary" id="saveAndAddPagesBtn">＋ Save &amp; Add Chapter Pages</button>
+        </div>
+      </div>
+    </div>
+    <p style="color:#dcd8e8;font-size:13.5px;line-height:1.6">${safe(desc)}</p>
+    ${links.length ? `<h3 style="font-size:14px;margin:14px 0 6px">Official Platforms</h3><div class="ext-links">${links.join('')}</div>` : ''}
+  `;
+
+  $('closeWorldModalBtn').onclick = () => $('worldModal').classList.remove('active');
+
+  async function ensureSavedEntry() {
+    let existing = manga.find(x => x.worldId === m.id || x.title.toLowerCase() === t.toLowerCase());
+    if (!existing) {
+      const cat = (m.genres && m.genres[0]) || 'Other';
+      existing = {
+        id: 'w-' + m.id + '-' + Date.now(),
+        worldId: m.id,
+        title: t,
+        coverUrl: img,
+        language: 'English',
+        category: cat,
+        favorite: true,
+        lastRead: null,
+        lastChapterIndex: 0,
+        lastPageIndex: 0,
+        chapters: [{
+          name: 'Chapter 1',
+          pages: [makeSamplePageDataUrl(t, 'Chapter 1', 1)]
+        }]
+      };
+      manga.unshift(existing);
+      await persist();
+    }
+    return existing;
+  }
+
+  $('saveWorldToLibBtn').onclick = async () => {
+    await ensureSavedEntry();
+    $('worldModal').classList.remove('active');
+    setActiveTab('all');
+  };
+
+  $('saveAndAddPagesBtn').onclick = async () => {
+    active = await ensureSavedEntry();
+    $('worldModal').classList.remove('active');
+    openAddModal(true);
+  };
+
+  $('worldModal').classList.add('active');
+}
+
+function openChapterListModal(id) {
+  const series = manga.find(x => x.id === id);
+  if (!series) return;
+  active = series;
+  series.chapters = Array.isArray(series.chapters) ? series.chapters : [];
+  const lastChIdx = Math.min(Math.max(0, series.lastChapterIndex || 0), Math.max(0, series.chapters.length - 1));
+  const hasProgress = Boolean(series.lastRead && series.chapters.length);
+
+  const rowsHtml = series.chapters.length
+    ? series.chapters.map((ch, idx) => {
+        const pageTotal = (ch.pages || []).length;
+        const isCurrent = idx === lastChIdx && series.lastRead;
+        const isReadBefore = series.lastRead && idx < lastChIdx;
+        const statusText = isCurrent
+          ? `Current · Page ${(series.lastPageIndex || 0) + 1}/${pageTotal || 1}`
+          : (isReadBefore ? 'Read' : 'Unread');
+        return `
+          <div class="chapter-row ${isCurrent ? 'current-ch' : ''}" data-ch-idx="${idx}">
+            <div class="chapter-meta">
+              <strong>${safe(ch.name || `Chapter ${idx + 1}`)}</strong>
+              <span>${pageTotal} page${pageTotal === 1 ? '' : 's'} · ${statusText}</span>
+            </div>
+            <div class="chapter-row-actions">
+              <button type="button" class="secondary read-ch-btn" data-read-idx="${idx}" style="padding:6px 10px;font-size:12px">Read</button>
+              ${series.chapters.length > 1 ? `<button type="button" class="danger del-ch-btn" data-del-idx="${idx}" style="padding:6px 9px;font-size:12px">Del</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('')
+    : '<div class="empty">No chapters yet. Tap <b>＋ Add Chapter</b> to add pages.</div>';
+
+  $('chapterListModalBody').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <strong style="color:var(--muted);font-size:12.5px">CHAPTER LIST</strong>
+      <button type="button" class="secondary" id="closeChListBtn" style="padding:6px 11px;font-size:12px">Close ✕</button>
+    </div>
+    <div class="series-header">
+      <div class="series-cover-box">
+        ${series.coverUrl ? `<img src="${safe(series.coverUrl)}" alt="${safe(series.title)}">` : `<span>${safe(series.title)}</span>`}
+      </div>
+      <div>
+        <h2 style="margin:0 0 6px;font-size:20px">${safe(series.title)}</h2>
+        <p style="margin:0 0 10px;color:var(--muted);font-size:12.5px">${safe(series.category || 'Other')} · ${safe(series.language || 'English')} · ${series.chapters.length} chapter(s)</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" id="startOrContinueBtn" ${!series.chapters.length ? 'disabled' : ''}>
+            ${hasProgress ? `▶ Continue (Ch ${lastChIdx + 1})` : '▶ Start Reading'}
+          </button>
+          <button type="button" class="secondary" id="modalAddChBtn">＋ Add Chapter</button>
+          <button type="button" class="secondary" id="modalFavBtn">${series.favorite ? '♥ Favorited' : '♡ Favorite'}</button>
+        </div>
+      </div>
+    </div>
+    <div class="chapter-list-box">${rowsHtml}</div>
+  `;
+
+  $('closeChListBtn').onclick = () => $('chapterListModal').classList.remove('active');
+
+  $('startOrContinueBtn').onclick = () => {
+    $('chapterListModal').classList.remove('active');
+    openMangaAt(series.id, lastChIdx, hasProgress ? (series.lastPageIndex || 0) : 0);
+  };
+
+  $('modalAddChBtn').onclick = () => {
+    $('chapterListModal').classList.remove('active');
+    openAddModal(true);
+  };
+
+  $('modalFavBtn').onclick = async () => {
+    series.favorite = !series.favorite;
+    await persist();
+    openChapterListModal(series.id);
+    if (tab !== 'world') render();
+  };
+
+  $('chapterListModalBody').querySelectorAll('.chapter-row').forEach(row => {
+    row.onclick = () => {
+      const idx = Number(row.dataset.chIdx) || 0;
+      $('chapterListModal').classList.remove('active');
+      openMangaAt(series.id, idx, 0);
+    };
+  });
+
+  $('chapterListModalBody').querySelectorAll('.read-ch-btn').forEach(btn => {
+    btn.onclick = e => {
+      e.stopPropagation();
+      const idx = Number(btn.dataset.readIdx) || 0;
+      $('chapterListModal').classList.remove('active');
+      openMangaAt(series.id, idx, 0);
+    };
+  });
+
+  $('chapterListModalBody').querySelectorAll('.del-ch-btn').forEach(btn => {
+    btn.onclick = async e => {
+      e.stopPropagation();
+      const idx = Number(btn.dataset.delIdx);
+      const chName = (series.chapters[idx] && series.chapters[idx].name) || `Chapter ${idx + 1}`;
+      if (!confirm(`Delete "${chName}"?`)) return;
+      series.chapters.splice(idx, 1);
+      if ((series.lastChapterIndex || 0) >= series.chapters.length) {
+        series.lastChapterIndex = Math.max(0, series.chapters.length - 1);
+        series.lastPageIndex = 0;
+      }
+      await persist();
+      openChapterListModal(series.id);
+      if (tab !== 'world') render();
+    };
+  });
+
+  $('chapterListModal').classList.add('active');
+}
+
+function setActiveTab(nextTab) {
+  tab = nextTab;
+  $('worldTab').classList.toggle('active', tab === 'world');
+  $('allTab').classList.toggle('active', tab === 'all');
+  $('favTab').classList.toggle('active', tab === 'fav');
+  $('historyTab').classList.toggle('active', tab === 'history');
+  render();
+}
+
+function render() {
+  if (tab === 'world') {
+    fetchWorldManga(true);
+    return;
+  }
+
+  $('moreWrap').innerHTML = '';
+  const q = $('search').value.trim().toLowerCase();
+  const lang = $('language').value;
+  const cat = $('category').value;
+
+  let list = manga.filter(m =>
+    (m.title || '').toLowerCase().includes(q) &&
+    (lang === 'all' || m.language === lang) &&
+    (cat === 'all' || m.category === cat)
+  );
+
+  if (tab === 'fav') list = list.filter(m => m.favorite);
+  if (tab === 'history') list = list.filter(m => m.lastRead).sort((a, b) => (b.lastRead || 0) - (a.lastRead || 0));
+
+  $('sectionTitle').textContent =
+    tab === 'fav' ? 'Your favorites' :
+    tab === 'history' ? 'Continue reading' :
+    `My Local Library (${currentUser})`;
+  $('countBadge').textContent = `${list.length} title${list.length === 1 ? '' : 's'}`;
+
+  $('library').innerHTML = list.length
+    ? list.map(m => {
+        const chCount = (m.chapters || []).length;
+        const resumeHint = m.lastRead ? ` · Ch ${(m.lastChapterIndex || 0) + 1} P.${(m.lastPageIndex || 0) + 1}` : '';
+        return `
+          <article class="card" data-id="${safe(m.id)}">
+            <div class="cover">
+              <span class="tag-pill">${safe(m.category)} · ${chCount} Ch</span>
+              ${m.coverUrl ? `<img src="${safe(m.coverUrl)}" alt="${safe(m.title)}" loading="lazy">` : `${safe(m.title)}<small>${safe(m.category)} · ${chCount} chapters</small>`}
+            </div>
+            <div class="cardbody">
+              <strong>${safe(m.title)}</strong>
+              <p>${chCount} chapter(s)${resumeHint} ${m.favorite ? '♥' : ''}</p>
+            </div>
+          </article>
+        `;
+      }).join('')
+    : '<div class="empty">No manga found. Tap <b>＋ Add manga</b> to import chapters.</div>';
+
+  document.querySelectorAll('.card[data-id]').forEach(c => {
+    c.addEventListener('click', () => openChapterListModal(c.dataset.id));
+  });
+}
+
+// Auth Modal Logic (Sign Up & Log In)
+function setAuthTab(mode) {
+  authMode = mode;
+  $('tabLoginBtn').classList.toggle('active', mode === 'login');
+  $('tabSignupBtn').classList.toggle('active', mode === 'signup');
+  $('submitAuthBtn').textContent = mode === 'signup' ? 'Create Account' : 'Log In';
+  $('authMsg').textContent = '';
+}
+
+$('authBtn').onclick = () => {
+  $('authUsername').value = currentUser === 'guest' ? '' : currentUser;
+  $('authPassword').value = '';
+  setAuthTab('login');
+  $('authModal').classList.add('active');
+};
+$('closeAuthBtn').onclick = () => $('authModal').classList.remove('active');
+$('cancelAuthBtn').onclick = () => $('authModal').classList.remove('active');
+$('authModal').addEventListener('click', e => { if (e.target === $('authModal')) $('authModal').classList.remove('active'); });
+$('tabLoginBtn').onclick = () => setAuthTab('login');
+$('tabSignupBtn').onclick = () => setAuthTab('signup');
+
+$('submitAuthBtn').onclick = async () => {
+  const uname = ($('authUsername').value || '').trim().toLowerCase();
+  const pw = $('authPassword').value || '';
+  if (!uname || uname.length < 2) {
+    $('authMsg').textContent = 'Please enter at least 2 characters for username.';
+    return;
+  }
+  if (!pw || pw.length < 4) {
+    $('authMsg').textContent = 'Password must be at least 4 characters.';
+    return;
+  }
+
+  const users = (await idbGetKey('registered_users_v1')) || {};
+  const pwHash = await hashPassword(pw);
+
+  if (authMode === 'signup') {
+    if (users[uname]) {
+      $('authMsg').textContent = 'Username already exists. Switch to Log In.';
+      return;
+    }
+    users[uname] = { pwHash, createdAt: Date.now() };
+    await idbSetKey('registered_users_v1', users);
+    currentUser = uname;
+    try { localStorage.setItem(SESSION_KEY, currentUser); } catch (_) {}
+    syncUserBadge();
+    await loadLibraryForCurrentUser();
+    $('authModal').classList.remove('active');
+    if (tab !== 'world') render();
+  } else {
+    if (!users[uname] || users[uname].pwHash !== pwHash) {
+      $('authMsg').textContent = 'Invalid username or password.';
+      return;
+    }
+    currentUser = uname;
+    try { localStorage.setItem(SESSION_KEY, currentUser); } catch (_) {}
+    syncUserBadge();
+    await loadLibraryForCurrentUser();
+    $('authModal').classList.remove('active');
+    if (tab !== 'world') render();
+  }
+};
+
+$('logoutBtn').onclick = async () => {
+  currentUser = 'guest';
+  try { localStorage.setItem(SESSION_KEY, 'guest'); } catch (_) {}
+  syncUserBadge();
+  await loadLibraryForCurrentUser();
+  $('authModal').classList.remove('active');
+  if (tab !== 'world') render();
+};
+
+function syncFavButton() {
+  if (!active) return;
+  $('favToggleBtn').textContent = active.favorite ? '♥ Favorited' : '♡ Favorite';
+}
+
+function applyReaderZoom() {
+  const effectiveWidth = readMode === 'spread' ? Math.min(1400, Math.round(readerWidthPx * 1.35)) : readerWidthPx;
+  $('pages').style.maxWidth = `${effectiveWidth}px`;
+  $('chapterFooterNav').style.maxWidth = `${effectiveWidth}px`;
+  $('zoomResetBtn').textContent = `${Math.round((readerWidthPx / 850) * 100)}%`;
+}
+
+function applyReaderModeClass() {
+  const pagesEl = $('pages');
+  pagesEl.classList.toggle('single-mode', readMode === 'single');
+  pagesEl.classList.toggle('spread-mode', readMode === 'spread');
+  pagesEl.classList.toggle('rtl-spread', readMode === 'spread' && rtlDirection);
+
+  const labelMap = { scroll: 'Mode: Scroll', single: 'Mode: Single', spread: 'Mode: Spread' };
+  $('modeToggleBtn').textContent = labelMap[readMode] || 'Mode: Scroll';
+  $('dirToggleBtn').textContent = rtlDirection ? 'Dir: RTL' : 'Dir: LTR';
+
+  updateSinglePageVisibility();
+  applyReaderZoom();
+}
+
+function updateSinglePageVisibility() {
+  const imgs = [...$('pages').querySelectorAll('img[data-page-idx]')];
+  imgs.forEach((img, idx) => img.classList.toggle('current-page', idx === pageIndex));
+}
+
+function openMangaAt(id, targetChIdx = null, targetPageIdx = null) {
+  active = manga.find(x => x.id === id);
+  if (!active) return;
+  if (!Array.isArray(active.chapters) || !active.chapters.length) {
+    alert('No chapter pages found. Tap ＋ Chapter to add page images.');
+    return;
+  }
+
+  const baseCh = targetChIdx !== null ? targetChIdx : (active.lastChapterIndex || 0);
+  chapterIndex = Math.min(Math.max(0, baseCh), active.chapters.length - 1);
+  const chPages = active.chapters[chapterIndex].pages || [];
+  const basePg = targetPageIdx !== null ? targetPageIdx : (active.lastPageIndex || 0);
+  pageIndex = Math.min(Math.max(0, basePg), Math.max(0, chPages.length - 1));
+
+  active.lastRead = Date.now();
+  persist(true);
+
+  $('readerTitle').textContent = active.title;
+  $('chapterSelect').innerHTML = active.chapters
+    .map((ch, idx) => `<option value="${idx}">${safe(ch.name || `Chapter ${idx + 1}`)}</option>`)
+    .join('');
+  $('chapterSelect').value = String(chapterIndex);
+
+  syncFavButton();
+  $('reader').classList.add('active');
+  renderPages(pageIndex === 0);
+  if (tab !== 'world') render();
+}
+
+function syncReadingProgressBar(totalPages) {
+  if (!totalPages || totalPages <= 0) {
+    $('readProgressFill').style.width = '0%';
+    return;
+  }
+  if (readMode === 'single') {
+    const pct = ((pageIndex + 1) / totalPages) * 100;
+    $('readProgressFill').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    return;
+  }
+  const el = $('reader');
+  const maxScroll = Math.max(1, el.scrollHeight - el.clientHeight);
+  const pct = (el.scrollTop / maxScroll) * 100;
+  $('readProgressFill').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+}
+
+function updatePageIndicatorOnly() {
+  if (!active) return;
+  const ch = active.chapters[chapterIndex] || { name: 'Chapter 1', pages: [] };
+  const total = (ch.pages || []).length;
+  const chName = ch.name || `Chapter ${chapterIndex + 1}`;
+  $('chapterLabel').textContent = total ? `Page ${pageIndex + 1}/${total}` : '0 pages';
+  $('footerChapterStatus').textContent = `${chName} (${chapterIndex + 1}/${active.chapters.length})`;
+  $('prevPage').disabled = pageIndex <= 0 && chapterIndex <= 0;
+  $('nextPage').disabled = pageIndex >= total - 1 && chapterIndex >= (active.chapters.length - 1);
+  $('prevChapterBtn').disabled = chapterIndex <= 0;
+  $('nextChapterBtn').disabled = chapterIndex >= active.chapters.length - 1;
+
+  syncReadingProgressBar(total);
+
+  active.lastChapterIndex = chapterIndex;
+  active.lastPageIndex = pageIndex;
+  active.lastRead = Date.now();
+  persist(true);
+}
+
+function renderPages(scrollTop = false) {
+  if (!active) return;
+  const ch = active.chapters[chapterIndex] || { name: 'Chapter 1', pages: [] };
+  const pages = ch.pages || [];
+
+  $('chapterSelect').value = String(chapterIndex);
+  $('pages').innerHTML = pages.length
+    ? pages.map((src, i) => `<img src="${src}" data-page-idx="${i}" alt="Page ${i + 1}" loading="${Math.abs(i - pageIndex) <= 3 ? 'eager' : 'lazy'}">`).join('')
+    : '<div class="pageplaceholder">No pages in this chapter.</div>';
+
+  if (readMode === 'single') {
+    $('pages').querySelectorAll('img[data-page-idx]').forEach(img => {
+      img.onclick = e => {
+        const rect = img.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const tappedLeft = clickX < rect.width * 0.42;
+        if (rtlDirection) {
+          if (tappedLeft) goNext();
+          else goPrev();
+        } else {
+          if (tappedLeft) goPrev();
+          else goNext();
+        }
+      };
+    });
+  }
+
+  applyReaderModeClass();
+  updatePageIndicatorOnly();
+
+  if (scrollTop || readMode === 'single') {
+    $('reader').scrollTop = 0;
+  } else {
+    requestAnimationFrame(() => {
+      const targetImg = $('pages').querySelector(`img[data-page-idx="${pageIndex}"]`);
+      if (targetImg) targetImg.scrollIntoView({ behavior: 'auto', block: 'start' });
+    });
+  }
+}
+
+$('reader').addEventListener('scroll', () => {
+  if (!$('reader').classList.contains('active') || !active) return;
+  if (readMode !== 'single') {
+    const imgs = [...$('pages').querySelectorAll('img[data-page-idx]')];
+    if (imgs.length) {
+      const viewportMid = window.innerHeight * 0.42;
+      let closestIdx = pageIndex;
+      let bestDist = Infinity;
+      imgs.forEach((img, idx) => {
+        const rect = img.getBoundingClientRect();
+        const dist = Math.abs(rect.top - viewportMid);
+        if (rect.bottom > 60 && dist < bestDist) {
+          bestDist = dist;
+          closestIdx = idx;
+        }
+      });
+      if (closestIdx !== pageIndex) {
+        pageIndex = closestIdx;
+        updatePageIndicatorOnly();
+      }
+    }
+  }
+  const ch = active.chapters[chapterIndex] || { pages: [] };
+  syncReadingProgressBar((ch.pages || []).length);
+}, { passive: true });
+
+function goPrev() {
+  if (!active) return;
+  if (pageIndex > 0) {
+    pageIndex -= 1;
+    if (readMode === 'single') {
+      updateSinglePageVisibility();
+      updatePageIndicatorOnly();
+      $('reader').scrollTop = 0;
+    } else {
+      renderPages(false);
+    }
+  } else if (chapterIndex > 0) {
+    chapterIndex -= 1;
+    const prevPages = active.chapters[chapterIndex].pages || [];
+    pageIndex = Math.max(0, prevPages.length - 1);
+    renderPages(false);
+  }
+}
+
+function goNext() {
+  if (!active) return;
+  const pages = active.chapters[chapterIndex].pages || [];
+  if (pageIndex < pages.length - 1) {
+    pageIndex += 1;
+    if (readMode === 'single') {
+      updateSinglePageVisibility();
+      updatePageIndicatorOnly();
+      $('reader').scrollTop = 0;
+    } else {
+      renderPages(false);
+    }
+  } else if (chapterIndex < active.chapters.length - 1) {
+    chapterIndex += 1;
+    pageIndex = 0;
+    renderPages(true);
+  }
+}
+
+function goPrevChapter() {
+  if (!active || chapterIndex <= 0) return;
+  chapterIndex -= 1;
+  pageIndex = 0;
+  renderPages(true);
+}
+
+function goNextChapter() {
+  if (!active || chapterIndex >= active.chapters.length - 1) return;
+  chapterIndex += 1;
+  pageIndex = 0;
+  renderPages(true);
+}
+
+function optimizeImageFile(file, maxWidth = 1400, quality = 0.85) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => resolve(reader.result);
+      img.onload = () => {
+        if (img.width <= maxWidth) {
+          resolve(reader.result);
+          return;
+        }
+        const scale = maxWidth / img.width;
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        const mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+        resolve(mime === 'image/png' ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function openAddModal(forExistingChapter = false) {
+  addingChapterToExisting = forExistingChapter;
+  $('mFiles').value = '';
+  if (forExistingChapter && active) {
+    $('modalHeading').textContent = `Add chapter to "${active.title}"`;
+    $('modalDesc').textContent = 'Select page images for this new chapter.';
+    $('titleField').style.display = 'none';
+    $('metaFields').style.display = 'none';
+    $('mChapter').value = `Chapter ${(active.chapters || []).length + 1}`;
+    $('saveManga').textContent = 'Save chapter';
+  } else {
+    $('modalHeading').textContent = 'Add manga to library';
+    $('modalDesc').textContent = 'Add a manga title and select page images from your device. Stored in IndexedDB.';
+    $('titleField').style.display = 'grid';
+    $('metaFields').style.display = 'grid';
+    $('mTitle').value = '';
+    $('mCategory').value = $('category').value !== 'all' ? $('category').value : 'Action';
+    $('mChapter').value = 'Chapter 1';
+    $('saveManga').textContent = 'Save manga';
+  }
+  $('addModal').classList.add('active');
+}
+
+$('addBtn').onclick = () => openAddModal(false);
+$('addChapterBtn').onclick = () => openAddModal(true);
+$('cancelAdd').onclick = () => $('addModal').classList.remove('active');
+
+$('saveManga').onclick = async () => {
+  const files = [...$('mFiles').files]
+    .filter(f => f.type.startsWith('image/'))
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+
+  if (!files.length) {
+    alert('Please select at least one valid page image.');
+    return;
+  }
+
+  const saveBtn = $('saveManga');
+  const prevText = saveBtn.textContent;
+  saveBtn.disabled = true;
+  saveBtn.textContent = 'Importing…';
+
+  try {
+    const chapterName = $('mChapter').value.trim() || 'Chapter 1';
+    const pages = [];
+    for (const f of files) {
+      pages.push(await optimizeImageFile(f));
+    }
+
+    if (addingChapterToExisting && active) {
+      active.chapters = active.chapters || [];
+      active.chapters.push({ name: chapterName, pages });
+      if (!(await persist())) {
+        active.chapters.pop();
+        return;
+      }
+      chapterIndex = active.chapters.length - 1;
+      pageIndex = 0;
+      $('readerTitle').textContent = active.title;
+      $('chapterSelect').innerHTML = active.chapters
+        .map((ch, idx) => `<option value="${idx}">${safe(ch.name || `Chapter ${idx + 1}`)}</option>`)
+        .join('');
+      $('addModal').classList.remove('active');
+      if ($('reader').classList.contains('active')) {
+        renderPages(true);
+      } else {
+        openChapterListModal(active.id);
+      }
+      if (tab !== 'world') render();
+      return;
+    }
+
+    const title = $('mTitle').value.trim();
+    if (!title) {
+      alert('Please enter a manga title.');
+      return;
+    }
+
+    const entry = {
+      id: String(Date.now()),
+      title,
+      language: $('mLanguage').value,
+      category: $('mCategory').value,
+      favorite: false,
+      lastRead: null,
+      lastChapterIndex: 0,
+      lastPageIndex: 0,
+      chapters: [{ name: chapterName, pages }]
+    };
+
+    manga.unshift(entry);
+    if (!(await persist())) {
+      manga.shift();
+      return;
+    }
+
+    $('addModal').classList.remove('active');
+    setActiveTab('all');
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = prevText;
+  }
+};
+
+$('modeToggleBtn').onclick = () => {
+  const order = ['scroll', 'single', 'spread'];
+  readMode = order[(order.indexOf(readMode) + 1) % order.length];
+  if (readMode === 'scroll') renderPages(false);
+  else {
+    applyReaderModeClass();
+    updatePageIndicatorOnly();
+    $('reader').scrollTop = 0;
+  }
+};
+$('dirToggleBtn').onclick = () => {
+  rtlDirection = !rtlDirection;
+  applyReaderModeClass();
+};
+$('zoomInBtn').onclick = () => { readerWidthPx = Math.min(1300, readerWidthPx + 100); applyReaderZoom(); };
+$('zoomOutBtn').onclick = () => { readerWidthPx = Math.max(450, readerWidthPx - 100); applyReaderZoom(); };
+$('zoomResetBtn').onclick = () => { readerWidthPx = 850; applyReaderZoom(); };
+
+$('favToggleBtn').onclick = async () => {
+  if (!active) return;
+  active.favorite = !active.favorite;
+  await persist();
+  syncFavButton();
+  if (tab !== 'world') render();
+};
+
+$('deleteMangaBtn').onclick = async () => {
+  if (!active) return;
+  if (!confirm(`Delete "${active.title}" and all its chapters?`)) return;
+  manga = manga.filter(x => x.id !== active.id);
+  await persist();
+  active = null;
+  $('reader').classList.remove('active');
+  if (tab !== 'world') render();
+};
+
+$('chapterSelect').onchange = e => {
+  chapterIndex = Number(e.target.value) || 0;
+  pageIndex = 0;
+  renderPages(true);
+};
+
+$('closeReader').onclick = () => {
+  $('reader').classList.remove('active');
+  if (active) openChapterListModal(active.id);
+  if (tab !== 'world') render();
+};
+$('prevPage').onclick = goPrev;
+$('nextPage').onclick = goNext;
+$('prevChapterBtn').onclick = goPrevChapter;
+$('nextChapterBtn').onclick = goNextChapter;
+$('themeBtn').onclick = () => document.body.classList.toggle('light');
+
+$('backupBtn').onclick = () => {
+  const totalCh = manga.reduce((sum, m) => sum + ((m.chapters || []).length), 0);
+  $('backupInfo').textContent = `Account: ${currentUser} · Stored in IndexedDB: ${manga.length} manga · ${totalCh} chapter(s).`;
+  $('backupModal').classList.add('active');
+};
+$('closeBackupBtn').onclick = () => $('backupModal').classList.remove('active');
+$('backupModal').addEventListener('click', e => { if (e.target === $('backupModal')) $('backupModal').classList.remove('active'); });
+
+$('exportLibBtn').onclick = () => {
+  const blob = new Blob([JSON.stringify({ app: 'Manga Reading World', user: currentUser, exportedAt: new Date().toISOString(), manga }, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `manga-world-${currentUser}-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+};
+$('importLibBtn').onclick = () => $('importLibInput').click();
+$('importLibInput').onchange = async e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    if (!parsed || !Array.isArray(parsed.manga)) throw new Error('Invalid format');
+    const existingIds = new Set(manga.map(x => x.id));
+    const incoming = parsed.manga.filter(x => x && x.id && !existingIds.has(x.id));
+    manga = [...incoming, ...manga];
+    await persist();
+    $('backupInfo').textContent = `Imported ${incoming.length} new title(s) for ${currentUser}. Total: ${manga.length}.`;
+    if (tab !== 'world') render();
+  } catch (_) {
+    alert('Invalid backup JSON file.');
+  }
+  e.target.value = '';
+};
+
+$('search').addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(render, 420);
+});
+$('searchBtn').onclick = render;
+$('language').onchange = render;
+$('category').onchange = render;
+$('worldTab').onclick = () => setActiveTab('world');
+$('allTab').onclick = () => setActiveTab('all');
+$('favTab').onclick = () => setActiveTab('fav');
+$('historyTab').onclick = () => setActiveTab('history');
+
+$('worldModal').addEventListener('click', e => {
+  if (e.target === $('worldModal')) $('worldModal').classList.remove('active');
+});
+$('chapterListModal').addEventListener('click', e => {
+  if (e.target === $('chapterListModal')) $('chapterListModal').classList.remove('active');
+});
+
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if ($('authModal').classList.contains('active')) $('authModal').classList.remove('active');
+    else if ($('addModal').classList.contains('active')) $('addModal').classList.remove('active');
+    else if ($('backupModal').classList.contains('active')) $('backupModal').classList.remove('active');
+    else if ($('chapterListModal').classList.contains('active')) $('chapterListModal').classList.remove('active');
+    else if ($('worldModal').classList.contains('active')) $('worldModal').classList.remove('active');
+    else if ($('reader').classList.contains('active')) {
+      $('reader').classList.remove('active');
+      if (active) openChapterListModal(active.id);
+      if (tab !== 'world') render();
+    }
+    return;
+  }
+  if ($('reader').classList.contains('active') && !['INPUT', 'SELECT', 'TEXTAREA'].includes((e.target && e.target.tagName) || '')) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); rtlDirection ? goNext() : goPrev(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); rtlDirection ? goPrev() : goNext(); }
+  }
+});
+
+initApp();
+</script>
+</body>
+</html>
